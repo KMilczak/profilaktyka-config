@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 2,
+  "version": 2,
+  "publishedAt": "2026-11-25T00:00:00Z",
+  "factors": [
+    {"id": "smokingStatus", "type": "choice", "group": "lifestyle", "label": "Czy palisz lub paliłeś (paliłaś) papierosy?", "options": [{"id": "current", "label": "Palę"}, {"id": "former", "label": "Rzuciłem (rzuciłam) palenie"}, {"id": "never", "label": "Nigdy nie paliłem (paliłam)"}]},
+    {"id": "otherTobacco", "type": "boolean", "group": "lifestyle", "label": "Czy używasz e-papierosów lub tytoniu podgrzewanego?"},
+    {"id": "smokingStartYear", "type": "year", "group": "lifestyle", "label": "W którym roku zacząłeś (zaczęłaś) palić?", "askIf": {"all": [{"factor": "smokingStatus", "in": ["current", "former"]}, {"age": {"min": 50}}]}},
+    {"id": "smokingQuitYear", "type": "year", "group": "lifestyle", "label": "W którym roku rzuciłeś (rzuciłaś) palenie?", "askIf": {"all": [{"factor": "smokingStatus", "in": ["former"]}, {"age": {"min": 50}}]}},
+    {"id": "cigarettesPerDay", "type": "number", "group": "lifestyle", "min": 1, "max": 100, "label": "Ile papierosów dziennie paliłeś (paliłaś) średnio?", "help": "Paczka to 20 papierosów.", "askIf": {"all": [{"factor": "smokingStatus", "in": ["current", "former"]}, {"age": {"min": 50}}]}},
+    {"id": "smokingBreakYears", "type": "number", "group": "lifestyle", "min": 0, "max": 60, "optional": true, "label": "Ile lat łącznie trwały przerwy w paleniu dłuższe niż rok?", "askIf": {"all": [{"factor": "smokingStatus", "in": ["current", "former"]}, {"age": {"min": 50}}]}},
+    {"id": "packYears", "type": "computed", "group": "computed", "compute": "packYears", "margin": 1, "label": "Paczkolata"},
+    {"id": "yearsSinceQuit", "type": "computed", "group": "computed", "compute": "yearsSinceQuit", "margin": 1, "label": "Lata od rzucenia palenia"},
+    {"id": "occupationalExposure", "type": "boolean", "group": "lifestyle", "label": "Czy co najmniej 2 lata pracowałeś (pracowałaś) w kontakcie z krzemionką, berylem, niklem, chromem, kadmem, azbestem, związkami arsenu, spalinami silników diesla, dymem ze spalania węgla kamiennego lub sadzą?", "askIf": {"all": [{"age": {"min": 50, "max": 54}}, {"factor": "packYears", "gte": 20}]}},
+    {"id": "radon", "type": "boolean", "group": "lifestyle", "label": "Czy byłeś (byłaś) narażony (narażona) na radon?", "askIf": {"all": [{"age": {"min": 50, "max": 54}}, {"factor": "packYears", "gte": 20}]}},
+    {"id": "priorCancerLymphomaHNBladder", "type": "boolean", "group": "own", "label": "Czy chorowałeś (chorowałaś) na chłoniaka, raka głowy i szyi albo raka pęcherza moczowego?", "askIf": {"all": [{"age": {"min": 50, "max": 54}}, {"factor": "packYears", "gte": 20}]}},
+    {"id": "lungCancerFirstDegree", "type": "boolean", "group": "family", "label": "Czy rodzic, rodzeństwo albo dziecko chorowało na raka płuca?", "askIf": {"all": [{"age": {"min": 50, "max": 54}}, {"factor": "packYears", "gte": 20}]}},
+    {"id": "lungCancerRecent", "type": "boolean", "group": "own", "label": "Czy chorujesz na raka płuca lub inny nowotwór układu oddechowego albo od zakończenia jego leczenia minęło mniej niż 5 lat?", "askIf": {"all": [{"age": {"min": 50, "max": 74}}, {"factor": "packYears", "gte": 20}]}},
+    {"id": "crcFirstDegree", "type": "boolean", "group": "family", "label": "Czy rodzic, rodzeństwo albo dziecko chorowało na raka jelita grubego?", "askIf": {"age": {"min": 40, "max": 49}}},
+    {"id": "hereditaryBreastOvarianCare", "type": "boolean", "group": "own", "label": "Czy jesteś pod opieką poradni z powodu dziedzicznie wysokiego ryzyka raka piersi lub jajnika?", "askIf": {"all": [{"sex": "F"}, {"age": {"min": 45, "max": 74}}]}},
+    {"id": "breastCancerTreated5y", "type": "boolean", "group": "own", "label": "Czy od operacji raka piersi minęło co najmniej 5 lat i nadal przyjmujesz leczenie hormonalne albo zakończyłaś leczenie i 5-letnią kontrolę po nim?", "askIf": {"all": [{"sex": "F"}, {"age": {"min": 45, "max": 74}}]}},
+    {"id": "diabetes", "type": "boolean", "group": "own", "label": "Cukrzyca"},
+    {"id": "cardiovascular", "type": "boolean", "group": "own", "label": "Choroba serca lub naczyń krwionośnych"},
+    {"id": "hypertension", "type": "boolean", "group": "own", "label": "Nadciśnienie tętnicze"},
+    {"id": "ckd", "type": "boolean", "group": "own", "label": "Przewlekła choroba nerek"},
+    {"id": "chronicLiver", "type": "boolean", "group": "own", "label": "Przewlekła choroba wątroby"},
+    {"id": "chronicLung", "type": "boolean", "group": "own", "label": "Przewlekła choroba płuc"},
+    {"id": "copd", "type": "boolean", "group": "own", "label": "Rozpoznana POChP, przewlekłe zapalenie oskrzeli lub rozedma płuc"},
+    {"id": "familialHypercholesterolemia", "type": "boolean", "group": "own", "label": "Rodzinna hipercholesterolemia"},
+    {"id": "autoimmune", "type": "boolean", "group": "own", "label": "Choroba autoimmunizacyjna", "help": "Na przykład łuszczyca, reumatoidalne zapalenie stawów, nieswoiste zapalenie jelit, stwardnienie rozsiane, toczeń."},
+    {"id": "hematologicOrActiveCancer", "type": "boolean", "group": "own", "label": "Nowotwór krwi lub aktywny nowotwór", "help": "Na przykład białaczka, chłoniak Hodgkina, szpiczak albo nowotwór w trakcie leczenia."},
+    {"id": "pneumoRareRisk", "type": "boolean", "group": "own", "label": "Czy masz usuniętą śledzionę, implant ślimakowy, wyciek płynu mózgowo-rdzeniowego albo chorobę hemoglobiny (hemoglobinopatię)?", "askIf": {"age": {"min": 65}}},
+    {"id": "immunity", "type": "boolean", "group": "own", "optional": true, "sensitive": true, "label": "Czy masz obniżoną odporność?", "help": "Na przykład przyjmujesz leki obniżające odporność, masz przeszczep, zakażenie HIV albo chorobę układu odpornościowego. Odpowiedź jest dobrowolna i zostaje tylko na tym telefonie."},
+    {"id": "heightCm", "type": "number", "group": "measurement", "min": 100, "max": 250, "optional": true, "label": "Wzrost (cm)"},
+    {"id": "weightKg", "type": "number", "group": "measurement", "min": 30, "max": 300, "optional": true, "label": "Waga (kg)"},
+    {"id": "bmi", "type": "computed", "group": "computed", "compute": "bmi", "label": "BMI"},
+    {"id": "tbContact", "type": "boolean", "group": "own", "label": "Czy miałeś (miałaś) bezpośredni kontakt z osobą chorą na gruźlicę?"}
+  ],
+  "items": [
+    {
+      "id": "nfz_moje_zdrowie_20_49",
+      "title": "Bilans zdrowia „Moje zdrowie” (20-49 lat)",
+      "description": "Bezpłatny bilans zdrowia w przychodni POZ raz na 5 lat: ankieta i pakiet badań.",
+      "details": "Ankietę wypełnisz w Internetowym Koncie Pacjenta, w aplikacji mojeIKP albo w przychodni. Zakres podstawowy: morfologia, glukoza, kreatynina z eGFR, lipidogram, TSH i badanie ogólne moczu. Zależnie od wieku, płci i odpowiedzi w ankiecie zakres rozszerza się m.in. o próby wątrobowe (ALAT, AspAT, GGTP), anty-HCV i jednorazowo lipoproteinę(a) w wieku 20-40 lat. Po badaniach otrzymasz indywidualny plan zdrowotny.",
+      "category": "Program NFZ",
+      "sex": "all",
+      "age": {"min": 20, "max": 49, "basis": "birthYear"},
+      "interval": {"type": "months", "months": 60},
+      "funding": [{"value": "free", "label": "Bezpłatne (NFZ)"}],
+      "remind": true,
+      "sources": [
+        {"title": "Rozporządzenie MZ z 30.04.2025 zmieniające rozporządzenie w sprawie świadczeń gwarantowanych z zakresu POZ (Dz.U. 2025 poz. 584)", "url": "https://eli.gov.pl/eli/DU/2025/584/ogl/pol/pdf", "locator": "część VI, Moje zdrowie", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "nfz_moje_zdrowie_50_plus",
+      "title": "Bilans zdrowia „Moje zdrowie” (od 50 lat)",
+      "description": "Bezpłatny bilans zdrowia w przychodni POZ raz na 3 lata: ankieta i pakiet badań.",
+      "details": "Ankietę wypełnisz w Internetowym Koncie Pacjenta, w aplikacji mojeIKP albo w przychodni. Zakres podstawowy: morfologia, glukoza, kreatynina z eGFR, lipidogram, TSH i badanie ogólne moczu. Zależnie od wieku, płci i odpowiedzi w ankiecie zakres rozszerza się m.in. o próby wątrobowe, anty-HCV, PSA u mężczyzn powyżej 50 lat i test FIT-OC na krew utajoną w kale. Od 60 lat u osób z ryzykiem zaburzeń lekarz ocenia funkcje poznawcze (skala mini-COG). Po badaniach otrzymasz indywidualny plan zdrowotny.",
+      "category": "Program NFZ",
+      "sex": "all",
+      "age": {"min": 50, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "months", "months": 36},
+      "funding": [{"value": "free", "label": "Bezpłatne (NFZ)"}],
+      "remind": true,
+      "sources": [
+        {"title": "Rozporządzenie MZ z 30.04.2025 zmieniające rozporządzenie w sprawie świadczeń gwarantowanych z zakresu POZ (Dz.U. 2025 poz. 584)", "url": "https://eli.gov.pl/eli/DU/2025/584/ogl/pol/pdf", "locator": "część VI, Moje zdrowie", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "nfz_bilans_18",
+      "title": "Bilans zdrowia w ostatniej klasie szkoły",
+      "description": "Profilaktyczne badanie lekarskie w przychodni POZ przewidziane dla ostatniej klasy szkoły ponadpodstawowej.",
+      "details": "Bilans obejmuje m.in. pomiar wzrostu, masy ciała i ciśnienia, ocenę układu ruchu i badanie ostrości wzroku. Aplikacja pokazuje tę pozycję w roku 18. i 19. urodzin, bez względu na to, czy się uczysz.",
+      "category": "Badanie",
+      "sex": "all",
+      "age": {"min": 18, "max": 19, "basis": "birthYear"},
+      "interval": {"type": "once"},
+      "funding": [{"value": "free", "label": "Bezpłatne (POZ)"}],
+      "remind": true,
+      "sources": [
+        {"title": "Tekst jednolity rozporządzenia w sprawie świadczeń gwarantowanych z zakresu POZ (Dz.U. 2023 poz. 1427)", "url": "https://eli.gov.pl/eli/DU/2023/1427/ogl/pol/pdf", "locator": "część III (badania bilansowe), lp. 12: ostatnia klasa szkoły do ukończenia 19 roku życia", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "nfz_ginekolog",
+      "title": "Wizyta kontrolna u ginekologa",
+      "description": "Coroczna wizyta kontrolna; do ginekologa nie potrzebujesz skierowania.",
+      "details": "Odstęp 12 miesięcy to zalecenie portalu pacjent.gov.pl („Raz w roku odwiedzaj lekarza ginekologa”), a nie wymóg przepisów. Wybierz poradnię, która ma umowę z NFZ.",
+      "category": "Badanie",
+      "sex": "F",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "months", "months": 12},
+      "funding": [{"value": "free", "label": "Bezpłatne (bez skierowania)"}],
+      "remind": true,
+      "sources": [
+        {"title": "pacjent.gov.pl, Gdy kobieta choruje (aktualizacja 27.05.2026)", "url": "https://pacjent.gov.pl/aktualnosc/gdy-kobieta-choruje", "checked": "2026-11-24"},
+        {"title": "Ustawa o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych, t.j. Dz.U. 2025 poz. 1461", "url": "https://eli.gov.pl/eli/DU/2025/1461/ogl/pol/pdf", "locator": "art. 57 ust. 2 pkt 1", "checked": "2026-11-21"}
+      ]
+    },
+    {
+      "id": "nfz_hpv_cytologia",
+      "title": "Test HPV HR (program profilaktyki raka szyjki macicy)",
+      "description": "Bezpłatny test HPV HR bez skierowania; przy wyniku dodatnim także cytologia.",
+      "details": "Po ujemnym wyniku testu kolejny przysługuje po 5 latach, a po cytologii wykonanej w programie po 36 miesiącach. Terminy po wyniku dodatnim wyznacza lekarz.",
+      "category": "Program NFZ",
+      "sex": "F",
+      "age": {"min": 25, "max": 64, "basis": "birthYear"},
+      "interval": {"type": "months", "months": 60},
+      "modifiers": [
+        {"when": {"factor": "immunity", "is": true}, "interval": {"type": "months", "months": 12}, "info": "Kobietom zakażonym HIV albo przyjmującym leki immunosupresyjne badanie przysługuje co 12 miesięcy."}
+      ],
+      "historyKinds": [
+        {"id": "hpv", "label": "test HPV HR", "intervalMonths": 60},
+        {"id": "cytology", "label": "cytologia", "intervalMonths": 36}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatne (bez skierowania)"}],
+      "remind": true,
+      "sources": [
+        {"title": "Tekst jednolity rozporządzenia w sprawie świadczeń gwarantowanych z zakresu programów zdrowotnych (Dz.U. 2026 poz. 1310)", "url": "https://eli.gov.pl/eli/DU/2026/1310/ogl/pol/pdf", "locator": "załącznik, lp. 2", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "nfz_chuk",
+      "title": "Program profilaktyki chorób układu krążenia (ChUK)",
+      "description": "Badania w przychodni POZ raz na 5 lat: ciśnienie, BMI, lipidogram i glukoza.",
+      "details": "Program nie przysługuje w ciągu 12 miesięcy od bilansu „Moje zdrowie”. Kolejne badanie w programie przysługuje po 5 latach.",
+      "category": "Program NFZ",
+      "sex": "all",
+      "age": {"min": 35, "max": 65, "basis": "birthYear"},
+      "interval": {"type": "months", "months": 60},
+      "excludesAny": [
+        {"cond": {"any": [{"factor": "cardiovascular", "is": true}, {"factor": "diabetes", "is": true}, {"factor": "ckd", "is": true}, {"factor": "familialHypercholesterolemia", "is": true}]}, "info": "Program nie obejmuje osób z rozpoznaną chorobą układu krążenia, cukrzycą, przewlekłą chorobą nerek albo rodzinną hipercholesterolemią."}
+      ],
+      "modifiers": [
+        {"when": {"factor": "hypertension", "is": true}, "info": "Nadciśnienie samo nie wyklucza z programu, ale nie każda choroba układu krążenia na to pozwala: zapytaj lekarza lub pielęgniarkę POZ, czy możesz wziąć udział."}
+      ],
+      "blockedBy": [
+        {"item": "nfz_moje_zdrowie_20_49", "withinMonths": 12},
+        {"item": "nfz_moje_zdrowie_50_plus", "withinMonths": 12}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatne (POZ)"}],
+      "remind": true,
+      "sources": [
+        {"title": "Rozporządzenie MZ z 30.04.2025 zmieniające rozporządzenie w sprawie świadczeń gwarantowanych z zakresu POZ (Dz.U. 2025 poz. 584)", "url": "https://eli.gov.pl/eli/DU/2025/584/ogl/pol/pdf", "locator": "§ 1 pkt 2 lit. b (część II załącznika nr 1)", "checked": "2026-11-24"},
+        {"title": "NFZ, Profilaktyka na NFZ", "url": "https://www.nfz.gov.pl/dla-pacjenta/programy-profilaktyczne/", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "nfz_kolonoskopia",
+      "title": "Kolonoskopia (program badań przesiewowych raka jelita grubego)",
+      "description": "Bezpłatna kolonoskopia bez skierowania raz na 10 lat.",
+      "details": "Program nie obejmuje osób z objawami sugerującymi nowotwór jelita grubego ani osób, które miały kolonoskopię w ostatnich 10 latach.",
+      "category": "Program NFZ",
+      "sex": "all",
+      "age": {"min": 50, "max": 65, "basis": "birthYear"},
+      "interval": {"type": "months", "months": 120},
+      "modifiers": [
+        {"when": {"factor": "crcFirstDegree", "is": true}, "minAge": 40, "info": "Osobom w wieku 40-49 lat, których rodzic, rodzeństwo albo dziecko chorowało na raka jelita grubego, kolonoskopia przysługuje wcześniej."}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatne (bez skierowania)"}],
+      "remind": true,
+      "sources": [
+        {"title": "Tekst jednolity rozporządzenia w sprawie świadczeń gwarantowanych z zakresu programów zdrowotnych (Dz.U. 2026 poz. 1310)", "url": "https://eli.gov.pl/eli/DU/2026/1310/ogl/pol/pdf", "locator": "załącznik, lp. 8", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "nfz_mammografia",
+      "title": "Mammografia (program profilaktyki raka piersi)",
+      "description": "Bezpłatna mammografia bez skierowania co 2 lata.",
+      "details": "Program nie obejmuje też kobiet objętych kompleksową opieką onkologiczną z powodu nowotworu piersi.",
+      "category": "Program NFZ",
+      "sex": "F",
+      "age": {"min": 45, "max": 74, "basis": "birthYear"},
+      "interval": {"type": "months", "months": 24},
+      "excludesAny": [
+        {"cond": {"factor": "hereditaryBreastOvarianCare", "is": true}, "info": "Program nie obejmuje kobiet pod opieką poradni dla rodzin z wysokim, dziedzicznie uwarunkowanym ryzykiem raka piersi lub jajnika (etap nadzoru i badań diagnostycznych)."}
+      ],
+      "modifiers": [
+        {"when": {"factor": "breastCancerTreated5y", "is": true}, "interval": {"type": "months", "months": 12}, "info": "Kobietom, które po 5 latach od operacji raka piersi nadal przyjmują leczenie hormonalne, oraz kobietom po zakończonym leczeniu i 5-letnim monitorowaniu mammografia przysługuje co 12 miesięcy."}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatne (bez skierowania)"}],
+      "remind": true,
+      "sources": [
+        {"title": "Tekst jednolity rozporządzenia w sprawie świadczeń gwarantowanych z zakresu programów zdrowotnych (Dz.U. 2026 poz. 1310)", "url": "https://eli.gov.pl/eli/DU/2026/1310/ogl/pol/pdf", "locator": "załącznik, lp. 3, kryteria kwalifikacji i wyłączenia", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "nfz_pochp_spirometria",
+      "title": "Spirometria (program profilaktyki chorób odtytoniowych, w tym POChP)",
+      "description": "Bezpłatne badanie spirometryczne w kierunku POChP raz na 3 lata.",
+      "details": "Według rozporządzenia palenie nie jest warunkiem tej części programu, choć strona NFZ opisuje ją przy osobach palących.",
+      "category": "Program NFZ",
+      "sex": "all",
+      "age": {"min": 40, "max": 65, "basis": "birthYear"},
+      "interval": {"type": "months", "months": 36},
+      "excludesAny": [
+        {"cond": {"factor": "copd", "is": true}, "info": "Program nie obejmuje osób z rozpoznaną POChP, przewlekłym zapaleniem oskrzeli lub rozedmą płuc."}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatne (NFZ)"}],
+      "remind": true,
+      "sources": [
+        {"title": "Tekst jednolity rozporządzenia w sprawie świadczeń gwarantowanych z zakresu programów zdrowotnych (Dz.U. 2026 poz. 1310)", "url": "https://eli.gov.pl/eli/DU/2026/1310/ogl/pol/pdf", "locator": "załącznik, lp. 1, część II", "checked": "2026-11-23"},
+        {"title": "NFZ, Profilaktyka na NFZ", "url": "https://www.nfz.gov.pl/dla-pacjenta/programy-profilaktyczne/", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "nfz_rak_pluca_ndtk",
+      "title": "Niskodawkowa tomografia płuc (program badań przesiewowych raka płuca)",
+      "description": "Bezpłatne badanie bez skierowania co 12 miesięcy dla osób z długą historią palenia.",
+      "details": "Paczkolata to liczba papierosów dziennie podzielona przez 20 i pomnożona przez liczbę lat palenia; ostatecznie ocenia je lekarz na wizycie kwalifikacyjnej. Program nie obejmuje też osób, które miały tomografię klatki piersiowej w ciągu ostatnich 12 miesięcy.",
+      "category": "Program NFZ",
+      "sex": "all",
+      "age": {"min": 50, "max": 74, "basis": "birthYear"},
+      "interval": {"type": "months", "months": 12},
+      "requiresAny": [
+        {"cond": {"all": [{"factor": "packYears", "gte": 20}, {"factor": "yearsSinceQuit", "lte": 15}, {"any": [{"age": {"min": 55}}, {"factor": "occupationalExposure", "is": true}, {"factor": "radon", "is": true}, {"factor": "priorCancerLymphomaHNBladder", "is": true}, {"factor": "lungCancerFirstDegree", "is": true}, {"factor": "copd", "is": true}]}]}, "info": "Program obejmuje osoby w wieku 55-74 lat, które wypaliły co najmniej 20 paczkolat i nadal palą albo rzuciły palenie nie dawniej niż 15 lat temu. W wieku 50-54 lat potrzebny jest też jeden z czynników: praca z czynnikami rakotwórczymi przez co najmniej 2 lata, radon, przebyty chłoniak, rak głowy i szyi lub pęcherza, rak płuca u rodzica, rodzeństwa albo dziecka, POChP."}
+      ],
+      "excludesAny": [
+        {"cond": {"factor": "lungCancerRecent", "is": true}, "info": "Program nie obejmuje osób z rozpoznanym rakiem płuca lub innym nowotworem układu oddechowego w trakcie leczenia i 5-letniego monitorowania po jego zakończeniu."}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatne (bez skierowania)"}],
+      "remind": true,
+      "notes": "Program działa od 1.10.2026, w części województw później; placówki znajdziesz w wyszukiwarce NFZ.",
+      "sources": [
+        {"title": "Tekst jednolity rozporządzenia w sprawie świadczeń gwarantowanych z zakresu programów zdrowotnych (Dz.U. 2026 poz. 1310)", "url": "https://eli.gov.pl/eli/DU/2026/1310/ogl/pol/pdf", "locator": "załącznik, lp. 9, kryteria kwalifikacji i wyłączenia", "checked": "2026-11-24"},
+        {"title": "NFZ, Pierwsze umowy podpisane. Rusza program profilaktyki raka płuca", "url": "https://www.nfz.gov.pl/aktualnosci/aktualnosci-centrali/pierwsze-umowy-podpisane-rusza-program-profilaktyki-raka-pluca,9023.html", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "nfz_gruzlica",
+      "title": "Ankieta w kierunku gruźlicy u pielęgniarki POZ",
+      "description": "Wywiad i ankieta u pielęgniarki POZ raz na 24 miesiące, z edukacją zdrowotną.",
+      "details": "Świadczenie dotyczy dorosłych, którzy nie chorowali na gruźlicę, w tym osób po bezpośrednim kontakcie z chorym oraz osób z długotrwałą chorobą, niepełnosprawnością, długotrwałym bezrobociem, uzależnieniem lub w kryzysie bezdomności. Aplikacja pyta tylko o kontakt z chorym i o choroby przewlekłe.",
+      "category": "Program NFZ",
+      "sex": "all",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "months", "months": 24},
+      "requiresAny": [
+        {"cond": {"factor": "tbContact", "is": true}, "info": "Ankieta jest przeznaczona m.in. dla osób po bezpośrednim kontakcie z chorym na gruźlicę."},
+        {"cond": {"any": [{"factor": "diabetes", "is": true}, {"factor": "cardiovascular", "is": true}, {"factor": "hypertension", "is": true}, {"factor": "ckd", "is": true}, {"factor": "chronicLiver", "is": true}, {"factor": "chronicLung", "is": true}, {"factor": "copd", "is": true}, {"factor": "familialHypercholesterolemia", "is": true}, {"factor": "autoimmune", "is": true}, {"factor": "hematologicOrActiveCancer", "is": true}]}, "info": "Ankieta jest przeznaczona m.in. dla osób z długotrwałą chorobą."}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatne (POZ)"}],
+      "remind": true,
+      "sources": [
+        {"title": "Tekst jednolity rozporządzenia w sprawie świadczeń gwarantowanych z zakresu POZ (Dz.U. 2023 poz. 1427)", "url": "https://eli.gov.pl/eli/DU/2023/1427/ogl/pol/pdf", "locator": "warunki realizacji świadczeń w ramach profilaktyki gruźlicy (pielęgniarka POZ)", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "nfz_szczepienie_19",
+      "title": "Szczepienie przypominające przeciw błonicy i tężcowi (19. rok życia)",
+      "description": "Dawka przypominająca z kalendarza szczepień: Td bezpłatnie albo Tdap (także przeciw krztuścowi) odpłatnie.",
+      "category": "Szczepienie",
+      "sex": "all",
+      "age": {"min": 18, "max": 19, "basis": "birthYear"},
+      "interval": {"type": "once"},
+      "funding": [{"value": "free", "label": "Td bezpłatnie, Tdap odpłatnie"}],
+      "remind": true,
+      "diseases": ["Błonica", "Tężec (T- składnik tężcowy)", "Krztusiec"],
+      "sources": [
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Kalendarz szczepień 2026", "url": "https://szczepienia.pzh.gov.pl/kalendarz-szczepien-2026/", "checked": "2026-11-21"}
+      ]
+    },
+    {
+      "id": "nfz_grypa_dorosli",
+      "title": "Szczepienie przeciw grypie (18-64 lata)",
+      "description": "Raz w sezonie, od września. Refundacja 50% ceny szczepionki.",
+      "details": "Potrzebna jest recepta. Podanie szczepionki jest bezpłatne w przychodni POZ i w aptece, która prowadzi szczepienia.",
+      "category": "Szczepienie",
+      "sex": "all",
+      "age": {"min": 18, "max": 64, "basis": "birthYear"},
+      "interval": {"type": "season", "startMonth": 9},
+      "funding": [{"value": "refund50", "label": "Refundacja 50% (w ciąży i połogu bezpłatnie)"}],
+      "remind": true,
+      "diseases": ["Grypa"],
+      "sources": [
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jak refundowane są szczepionki przeciw grypie w sezonie 2026/2027?", "url": "https://szczepienia.pzh.gov.pl/faq/jak-sa-refundowane-szczepionki-przeciw-grypie-w-sezonie-2026-2027/", "checked": "2026-11-21"},
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jak prowadzone są szczepienia przeciw grypie w sezonie 2026/2027?", "url": "https://szczepienia.pzh.gov.pl/faq/jak-prowadzone-sa-szczepienia-przeciw-grypie-w-sezonie-2026-2027/", "checked": "2026-11-21"},
+        {"title": "NFZ, Szczepienia w aptece 2026: pełna lista szczepień dla dorosłych finansowanych przez NFZ", "url": "https://www.nfz.gov.pl/aktualnosci/aktualnosci-centrali/szczepienia-w-aptece-2026-pelna-lista-szczepien-dla-doroslych-finansowanych-przez-nfz,8892.html", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "nfz_grypa_senior",
+      "title": "Bezpłatne szczepienie przeciw grypie (od 65 lat)",
+      "description": "Raz w sezonie, od września. Szczepionka i jej podanie są bezpłatne.",
+      "details": "Potrzebna jest recepta. Szczepionkę możesz przyjąć w przychodni POZ albo w aptece, która prowadzi szczepienia.",
+      "category": "Szczepienie",
+      "sex": "all",
+      "age": {"min": 65, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "season", "startMonth": 9},
+      "funding": [
+        {"when": {"age": {"min": 65, "basis": "completed"}}, "value": "free", "label": "Bezpłatna (65+)"},
+        {"value": "refund50", "label": "Refundacja 50%"}
+      ],
+      "remind": true,
+      "diseases": ["Grypa"],
+      "sources": [
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jak refundowane są szczepionki przeciw grypie w sezonie 2026/2027?", "url": "https://szczepienia.pzh.gov.pl/faq/jak-sa-refundowane-szczepionki-przeciw-grypie-w-sezonie-2026-2027/", "checked": "2026-11-21"},
+        {"title": "Ustawa o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych, t.j. Dz.U. 2025 poz. 1461", "url": "https://eli.gov.pl/eli/DU/2025/1461/ogl/pol/pdf", "locator": "art. 43a (po ukończeniu 65. roku życia)", "checked": "2026-11-23"},
+        {"title": "NFZ, Szczepienia w aptece 2026: pełna lista szczepień dla dorosłych finansowanych przez NFZ", "url": "https://www.nfz.gov.pl/aktualnosci/aktualnosci-centrali/szczepienia-w-aptece-2026-pelna-lista-szczepien-dla-doroslych-finansowanych-przez-nfz,8892.html", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "szczepienie_covid19",
+      "title": "Szczepienie przeciw COVID-19 (sezon 2026/2027)",
+      "description": "Raz w sezonie, od września. Szczepionka jest bezpłatna.",
+      "details": "Szczepionka jest bezpłatna dla każdego po kwalifikacji lekarskiej; aplikacja przypomina o niej osobom, którym szczepienie jest szczególnie zalecane. Możesz zaszczepić się także w aptece, która prowadzi szczepienia (potrzebne e-skierowanie).",
+      "category": "Szczepienie",
+      "sex": "all",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "season", "startMonth": 9},
+      "requiresAny": [
+        {"cond": {"any": [{"age": {"min": 60}}, {"factor": "bmi", "gte": 30}, {"factor": "diabetes", "is": true}, {"factor": "chronicLung", "is": true}, {"factor": "copd", "is": true}, {"factor": "ckd", "is": true}, {"factor": "chronicLiver", "is": true}, {"factor": "cardiovascular", "is": true}, {"factor": "hematologicOrActiveCancer", "is": true}, {"factor": "immunity", "is": true}]}, "info": "Szczepienie jest zalecane szczególnie osobom od 60 lat i osobom z chorobami, które zwiększają ryzyko ciężkiego przebiegu COVID-19 (m.in. otyłość, cukrzyca, przewlekłe choroby płuc, nerek i wątroby, choroby układu sercowo-naczyniowego, aktywna choroba nowotworowa, obniżona odporność)."}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatna (finansuje minister zdrowia)"}],
+      "remind": true,
+      "diseases": ["COVID-19"],
+      "sources": [
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Komu można podać bezpłatną szczepionkę przeciw COVID-19?", "url": "https://szczepienia.pzh.gov.pl/faq/komu-mozna-podac-bezplatna-szczepionke-przeciw-covid-19/", "checked": "2026-11-23"},
+        {"title": "Obwieszczenie Ministra Zdrowia z 30.09.2026 w sprawie wykazu zalecanych szczepień ochronnych finansowanych przez ministra (Dz. Urz. Min. Zdr. 2026 poz. 71)", "url": "https://dziennikmz.mz.gov.pl/DUM_MZ/2026/71/oryginal/akt.pdf", "locator": "załącznik, lp. 3", "checked": "2026-11-24"},
+        {"title": "NFZ, Szczepienia w aptece 2026: pełna lista szczepień dla dorosłych finansowanych przez NFZ", "url": "https://www.nfz.gov.pl/aktualnosci/aktualnosci-centrali/szczepienia-w-aptece-2026-pelna-lista-szczepien-dla-doroslych-finansowanych-przez-nfz,8892.html", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "szczepienie_rsv",
+      "title": "Szczepienie przeciw RSV (od 60 lat)",
+      "description": "Szczepienie przeciw wirusowi RSV; potrzebna recepta.",
+      "details": "Liczbę dawek ustala lekarz. Kobiety w ciąży mogą otrzymać bezpłatnie szczepionkę Abrysvo (pozycja „Szczepienia w ciąży”).",
+      "category": "Szczepienie",
+      "sex": "all",
+      "age": {"min": 60, "max": 120, "basis": "completed"},
+      "interval": {"type": "once"},
+      "funding": [
+        {"when": {"age": {"min": 65, "basis": "completed"}}, "value": "free", "label": "Bezpłatna (65+)"},
+        {"value": "refund50", "label": "Refundacja 50% (60-64 lata)"}
+      ],
+      "remind": true,
+      "diseases": ["RSV – syncytialny wirus oddechowy"],
+      "sources": [
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jak finansowane są szczepionki przeciw RSV?", "url": "https://szczepienia.pzh.gov.pl/faq/jak-finansowane-sa-szczepionki-przeciw-rsv/", "checked": "2026-11-23"},
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jakie szczepionki są na liście leków refundowanych?", "url": "https://szczepienia.pzh.gov.pl/faq/jakie-szczepionki-sa-na-liscie-lekow-refundowanych/", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "szczepienie_pneumokoki",
+      "title": "Szczepienie przeciw pneumokokom (od 65 lat)",
+      "description": "Bezpłatna szczepionka Prevenar 13 dla osób od 65 lat z chorobą przewlekłą lub obniżoną odpornością.",
+      "details": "Potrzebna jest recepta. Szczepienie możesz przyjąć także w aptece, która prowadzi szczepienia.",
+      "category": "Szczepienie",
+      "sex": "all",
+      "age": {"min": 65, "max": 120, "basis": "completed"},
+      "interval": {"type": "once"},
+      "requiresAny": [
+        {"cond": {"any": [{"factor": "cardiovascular", "is": true}, {"factor": "chronicLiver", "is": true}, {"factor": "chronicLung", "is": true}, {"factor": "copd", "is": true}, {"factor": "diabetes", "is": true}, {"factor": "ckd", "is": true}, {"factor": "pneumoRareRisk", "is": true}, {"factor": "immunity", "is": true}, {"factor": "hematologicOrActiveCancer", "is": true}]}, "info": "Bezpłatna szczepionka przysługuje osobom od 65 lat z co najmniej jednym stanem: przewlekła choroba serca, wątroby lub płuc, cukrzyca, implant ślimakowy, wyciek płynu mózgowo-rdzeniowego, brak śledziony, hemoglobinopatia, przewlekła niewydolność nerek, niedobór odporności (także HIV i leczenie immunosupresyjne), uogólniony nowotwór, białaczka, chłoniak Hodgkina, szpiczak, przeszczep narządu litego."}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatna (65+ z czynnikiem ryzyka)"}],
+      "remind": true,
+      "diseases": ["Pneumokoki"],
+      "sources": [
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Kogo dotyczy refundacja szczepionki przeciw pneumokokom u dorosłych?", "url": "https://szczepienia.pzh.gov.pl/faq/kogo-dotyczy-refundacja-szczepionki-przeciw-pneumokokom-u-doroslych/", "checked": "2026-11-23"},
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jakie szczepionki są na liście leków refundowanych?", "url": "https://szczepienia.pzh.gov.pl/faq/jakie-szczepionki-sa-na-liscie-lekow-refundowanych/", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "szczepienie_polpasiec",
+      "title": "Szczepienie przeciw półpaścowi (Shingrix)",
+      "description": "Dwie dawki w odstępie 2-6 miesięcy; potrzebna recepta.",
+      "details": "Szczepienie możesz przyjąć także w aptece, która prowadzi szczepienia.",
+      "category": "Szczepienie",
+      "sex": "all",
+      "age": {"min": 18, "max": 120, "basis": "completed"},
+      "interval": {"type": "once"},
+      "requiresAny": [
+        {"cond": {"any": [{"factor": "diabetes", "is": true}, {"factor": "chronicLung", "is": true}, {"factor": "copd", "is": true}, {"factor": "cardiovascular", "is": true}, {"factor": "ckd", "is": true}, {"factor": "immunity", "is": true}, {"factor": "hematologicOrActiveCancer", "is": true}, {"factor": "autoimmune", "is": true}]}, "info": "Refundacja przysługuje przy cukrzycy, przewlekłej chorobie płuc lub serca, przewlekłej niewydolności nerek, obniżonej odporności (także przeszczep i HIV), białaczce, chłoniaku Hodgkina, szpiczaku, uogólnionym nowotworze i wybranych chorobach autoimmunizacyjnych (m.in. łuszczyca, reumatoidalne zapalenie stawów, nieswoiste zapalenie jelit, stwardnienie rozsiane, toczeń)."}
+      ],
+      "funding": [
+        {"when": {"age": {"min": 65, "basis": "completed"}}, "value": "free", "label": "Bezpłatna (65+)"},
+        {"value": "refund50", "label": "Refundacja 50%"}
+      ],
+      "remind": true,
+      "diseases": ["Półpasiec"],
+      "sources": [
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jak finansowane są szczepionki przeciw półpaścowi?", "url": "https://szczepienia.pzh.gov.pl/faq/jak-finansowane-sa-szczepionki-przeciw-polpascowi/", "checked": "2026-11-23"},
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jakie szczepionki są na liście leków refundowanych?", "url": "https://szczepienia.pzh.gov.pl/faq/jakie-szczepionki-sa-na-liscie-lekow-refundowanych/", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "szczepienie_hpv_mlodzi_dorosli",
+      "title": "Szczepienie przeciw HPV (program dla młodych dorosłych)",
+      "description": "Bezpłatne szczepienie szczepionką Cervarix, 3 dawki (0, 1 i 6 miesięcy); pierwsza dawka przed 25. urodzinami.",
+      "details": "Program jest przeznaczony dla osób obu płci, które nie były szczepione przeciw HPV.",
+      "category": "Szczepienie",
+      "sex": "all",
+      "age": {"min": 18, "max": 24, "basis": "completed"},
+      "interval": {"type": "once"},
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-05-31",
+      "funding": [{"value": "free", "label": "Bezpłatne (program Ministra Zdrowia)"}],
+      "remind": true,
+      "diseases": ["HPV- Ludzki wirus brodawczaka"],
+      "notes": "Wszystkie 3 dawki trzeba przyjąć do 31.05.2027, więc pierwszą najpóźniej w listopadzie 2026. Szczepienie w przychodni POZ, która ma umowę z NFZ.",
+      "sources": [
+        {"title": "Obwieszczenie Ministra Zdrowia z 30.09.2026 w sprawie wykazu zalecanych szczepień ochronnych finansowanych przez ministra (Dz. Urz. Min. Zdr. 2026 poz. 71)", "url": "https://dziennikmz.mz.gov.pl/DUM_MZ/2026/71/oryginal/akt.pdf", "locator": "załącznik, lp. 2", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "nfz_znamiona",
+      "title": "Obserwacja znamion skórnych",
+      "description": "NFZ nie prowadzi programu badań znamion. Zmianę skórną, która Cię niepokoi, pokaż lekarzowi POZ.",
+      "details": "Do dermatologa na NFZ potrzebne jest skierowanie: dermatologa nie ma w wykazie lekarzy dostępnych bez skierowania.",
+      "category": "Informacja",
+      "sex": "all",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "funding": [{"value": "free", "label": "Wizyta w POZ bezpłatna"}],
+      "remind": false,
+      "sources": [
+        {"title": "Ustawa o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych, t.j. Dz.U. 2025 poz. 1461", "url": "https://eli.gov.pl/eli/DU/2025/1461/ogl/pol/pdf", "locator": "art. 57 ust. 2", "checked": "2026-11-21"}
+      ]
+    },
+    {
+      "id": "nfz_samobadanie_piersi",
+      "title": "Samobadanie piersi",
+      "description": "Samobadanie piersi raz w miesiącu, od 3 do 5 dni po miesiączce.",
+      "details": "Jeśli coś Cię zaniepokoi, umów się na wizytę do lekarza.",
+      "category": "Informacja",
+      "sex": "F",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "funding": [{"value": "free", "label": "Samobadanie w domu"}],
+      "remind": false,
+      "sources": [
+        {"title": "pacjent.gov.pl, Jak prawidłowo wykonać samobadanie piersi", "url": "https://pacjent.gov.pl/jak-prawidlowo-wykonac-samobadanie-piersi", "checked": "2026-11-24"},
+        {"title": "pacjent.gov.pl, Profilaktyka raka jąder: samobadanie", "url": "https://pacjent.gov.pl/aktualnosc/profilaktyka-raka-jader-samobadanie", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "nfz_samobadanie_jader",
+      "title": "Samobadanie jąder",
+      "description": "Samobadanie jąder raz w miesiącu; zajmuje około 5 minut.",
+      "details": "Jeśli coś Cię zaniepokoi, zgłoś się do lekarza.",
+      "category": "Informacja",
+      "sex": "M",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "funding": [{"value": "free", "label": "Samobadanie w domu"}],
+      "remind": false,
+      "sources": [
+        {"title": "pacjent.gov.pl, Profilaktyka raka jąder: samobadanie", "url": "https://pacjent.gov.pl/aktualnosc/profilaktyka-raka-jader-samobadanie", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "nfz_urolog_psa",
+      "title": "Badanie PSA (rak prostaty)",
+      "description": "Programu badań przesiewowych raka prostaty w Polsce nie ma. PSA może być oznaczone w ramach bilansu „Moje zdrowie” u mężczyzn powyżej 50 lat.",
+      "details": "Porozmawiaj z lekarzem o korzyściach i ryzyku badania PSA.",
+      "category": "Informacja",
+      "sex": "M",
+      "age": {"min": 50, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "funding": [{"value": "free", "label": "W ramach „Moje zdrowie”"}],
+      "remind": false,
+      "sources": [
+        {"title": "Rozporządzenie MZ z 30.04.2025 zmieniające rozporządzenie w sprawie świadczeń gwarantowanych z zakresu POZ (Dz.U. 2025 poz. 584)", "url": "https://eli.gov.pl/eli/DU/2025/584/ogl/pol/pdf", "locator": "część VI, zakres rozszerzony", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "nfz_dietetyk",
+      "title": "Centrum Dietetyczne Online (NIZP PZH-PIB)",
+      "description": "Bezpłatne konsultacje online z dietetykiem, psychodietetykiem i specjalistą ds. aktywności fizycznej.",
+      "category": "Informacja",
+      "sex": "all",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "funding": [{"value": "free", "label": "Bezpłatne online"}],
+      "remind": false,
+      "sources": [
+        {"title": "NIZP PZH-PIB, Centrum Dietetyczne Online", "url": "https://ncez.pzh.gov.pl/poradnia/", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "nfz_szczepienia_ciaza",
+      "title": "Szczepienia w ciąży",
+      "description": "W ciąży bezpłatne są szczepienia przeciw krztuścowi (Tdap), grypie i RSV (Abrysvo).",
+      "details": "Tdap podaje się jednorazowo po ukończeniu 27. i do 36. tygodnia ciąży, a przy zagrożeniu przedwczesnym porodem po 20. tygodniu. Na szczepionkę przeciw grypie i Abrysvo potrzebna jest recepta. Aplikacja nie pyta o ciążę, dlatego ta pozycja nie ma przypomnień.",
+      "category": "Informacja",
+      "sex": "F",
+      "age": {"min": 18, "max": 50, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "funding": [{"value": "free", "label": "Bezpłatne w ciąży"}],
+      "remind": false,
+      "sources": [
+        {"title": "Obwieszczenie Ministra Zdrowia z 30.09.2026 w sprawie wykazu zalecanych szczepień ochronnych finansowanych przez ministra (Dz. Urz. Min. Zdr. 2026 poz. 71)", "url": "https://dziennikmz.mz.gov.pl/DUM_MZ/2026/71/oryginal/akt.pdf", "locator": "załącznik, lp. 4", "checked": "2026-11-24"},
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jak finansowane są szczepionki przeciw RSV?", "url": "https://szczepienia.pzh.gov.pl/faq/jak-finansowane-sa-szczepionki-przeciw-rsv/", "checked": "2026-11-23"},
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jak refundowane są szczepionki przeciw grypie w sezonie 2026/2027?", "url": "https://szczepienia.pzh.gov.pl/faq/jak-sa-refundowane-szczepionki-przeciw-grypie-w-sezonie-2026-2027/", "checked": "2026-11-21"}
+      ]
+    },
+    {
+      "id": "nfz_ankieta_10_dla_zdrowia",
+      "title": "Ankieta „10 dla Zdrowia” w mojeIKP",
+      "description": "Ankieta w aplikacji mojeIKP obejmuje 10 obszarów zdrowia, m.in. ciśnienie, cholesterol, glukozę, masę ciała i odżywianie.",
+      "category": "Informacja",
+      "sex": "all",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "funding": [{"value": "free", "label": "Bezpłatnie w mojeIKP"}],
+      "remind": false,
+      "sources": [
+        {"title": "pacjent.gov.pl, 10 dla Zdrowia: sprawdź, co możesz zrobić dla swojego zdrowia", "url": "https://pacjent.gov.pl/aktualnosc/10-dla-zdrowia-sprawdz-co-mozesz-zrobic-dla-swojego-zdrowia", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "nfz_poradnictwo_antynikotynowe",
+      "title": "Poradnictwo antynikotynowe (program profilaktyki chorób odtytoniowych)",
+      "description": "Bezpłatna porada w wybranych przychodniach POZ, bez skierowania; przy chęci rzucenia palenia skierowanie na leczenie.",
+      "category": "Informacja",
+      "sex": "all",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "requiresAny": [
+        {"cond": {"any": [{"factor": "smokingStatus", "in": ["current"]}, {"factor": "otherTobacco", "is": true}]}, "info": "Porada przysługuje osobom, które palą tytoń albo używają e-papierosów lub nowatorskich wyrobów tytoniowych."}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatne (NFZ)"}],
+      "remind": false,
+      "sources": [
+        {"title": "Tekst jednolity rozporządzenia w sprawie świadczeń gwarantowanych z zakresu programów zdrowotnych (Dz.U. 2026 poz. 1310)", "url": "https://eli.gov.pl/eli/DU/2026/1310/ogl/pol/pdf", "locator": "załącznik, lp. 1, część I", "checked": "2026-11-23"},
+        {"title": "NFZ, Profilaktyka na NFZ", "url": "https://www.nfz.gov.pl/dla-pacjenta/programy-profilaktyczne/", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "pkd_testy_hiv_hcv_kila",
+      "title": "Bezpłatne testy w kierunku HIV, HCV i kiły",
+      "description": "Punkty konsultacyjno-diagnostyczne wykonują testy anonimowo, bezpłatnie i bez skierowania.",
+      "details": "Badanie anty-HCV może też zlecić lekarz w ramach bilansu „Moje zdrowie”.",
+      "category": "Informacja",
+      "sex": "all",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "funding": [{"value": "free", "label": "Bezpłatne i anonimowe"}],
+      "remind": false,
+      "sources": [
+        {"title": "Krajowe Centrum ds. AIDS, Punkty konsultacyjno-diagnostyczne", "url": "https://aids.gov.pl/pkd/", "checked": "2026-11-23"},
+        {"title": "Rozporządzenie MZ z 30.04.2025 zmieniające rozporządzenie w sprawie świadczeń gwarantowanych z zakresu POZ (Dz.U. 2025 poz. 584)", "url": "https://eli.gov.pl/eli/DU/2025/584/ogl/pol/pdf", "locator": "część VI, zakres rozszerzony", "checked": "2026-11-24"}
+      ]
+    },
+    {
+      "id": "szczepienie_tdap_dorosli",
+      "title": "Dawka przypominająca przeciw krztuścowi, błonicy i tężcowi (Tdap)",
+      "description": "Dorosłym zaleca się dawkę przypominającą co 10 lat; szczepionka nie jest refundowana.",
+      "category": "Informacja",
+      "sex": "all",
+      "age": {"min": 18, "max": 120, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "funding": [{"value": "paid", "label": "Odpłatne"}],
+      "remind": false,
+      "sources": [
+        {"title": "NIZP PZH-PIB, Szczepienia.Info: Jaką szczepionkę przeciw krztuścowi można podać osobie dorosłej i w jakim schemacie?", "url": "https://szczepienia.pzh.gov.pl/faq/jaka-szczepionke-przeciw-krztuscowi-mozna-podac-osobie-doroslej-i-w-jakim-schemacie/", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "nfz_badania_prenatalne",
+      "title": "Program badań prenatalnych",
+      "description": "W ciąży: badania biochemiczne w 11.-14. tygodniu (na skierowanie lekarza prowadzącego ciążę) i badania USG w 11.-14. oraz 18.-22. tygodniu.",
+      "details": "Aplikacja nie pyta o ciążę, dlatego ta pozycja nie ma przypomnień.",
+      "category": "Informacja",
+      "sex": "F",
+      "age": {"min": 18, "max": 50, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "funding": [{"value": "free", "label": "Bezpłatne (NFZ)"}],
+      "remind": false,
+      "sources": [
+        {"title": "Tekst jednolity rozporządzenia w sprawie świadczeń gwarantowanych z zakresu programów zdrowotnych (Dz.U. 2026 poz. 1310)", "url": "https://eli.gov.pl/eli/DU/2026/1310/ogl/pol/pdf", "locator": "załącznik, lp. 4", "checked": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "aos_opieka_ryzyko_dziedziczne",
+      "title": "Opieka nad rodzinami z dziedzicznym ryzykiem raka piersi lub jajnika",
+      "description": "Kobiety pod opieką poradni (etap „Nadzór i badania diagnostyczne”) mają badania w ramach tej opieki, a nie w programie mammografii.",
+      "category": "Informacja",
+      "sex": "F",
+      "age": {"min": 45, "max": 74, "basis": "birthYear"},
+      "interval": {"type": "none"},
+      "requiresAny": [
+        {"cond": {"factor": "hereditaryBreastOvarianCare", "is": true}, "info": "Dotyczy kobiet pod opieką poradni dla rodzin z wysokim, dziedzicznie uwarunkowanym ryzykiem raka piersi lub jajnika."}
+      ],
+      "funding": [{"value": "free", "label": "Bezpłatne (NFZ)"}],
+      "remind": false,
+      "sources": [
+        {"title": "Tekst jednolity rozporządzenia w sprawie świadczeń gwarantowanych z zakresu programów zdrowotnych (Dz.U. 2026 poz. 1310)", "url": "https://eli.gov.pl/eli/DU/2026/1310/ogl/pol/pdf", "locator": "załącznik, lp. 3, wyłączenie z programu, pkt 1", "checked": "2026-11-24"}
+      ]
+    }
+  ]
+}
