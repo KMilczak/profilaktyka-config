@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "version": 2,
-  "publishedAt": "2026-11-25T00:00:00Z",
+  "version": 3,
+  "publishedAt": "2026-11-30T00:00:00Z",
   "factors": [
     {"id": "smokingStatus", "type": "choice", "group": "lifestyle", "label": "Czy palisz lub paliłeś (paliłaś) papierosy?", "options": [{"id": "current", "label": "Palę"}, {"id": "former", "label": "Rzuciłem (rzuciłam) palenie"}, {"id": "never", "label": "Nigdy nie paliłem (paliłam)"}]},
     {"id": "otherTobacco", "type": "boolean", "group": "lifestyle", "label": "Czy używasz e-papierosów lub tytoniu podgrzewanego?"},
@@ -14,8 +14,8 @@
     {"id": "occupationalExposure", "type": "boolean", "group": "lifestyle", "label": "Czy co najmniej 2 lata pracowałeś (pracowałaś) w kontakcie z krzemionką, berylem, niklem, chromem, kadmem, azbestem, związkami arsenu, spalinami silników diesla, dymem ze spalania węgla kamiennego lub sadzą?", "askIf": {"all": [{"age": {"min": 50, "max": 54}}, {"factor": "packYears", "gte": 20}]}},
     {"id": "radon", "type": "boolean", "group": "lifestyle", "label": "Czy byłeś (byłaś) narażony (narażona) na radon?", "askIf": {"all": [{"age": {"min": 50, "max": 54}}, {"factor": "packYears", "gte": 20}]}},
     {"id": "priorCancerLymphomaHNBladder", "type": "boolean", "group": "own", "label": "Czy chorowałeś (chorowałaś) na chłoniaka, raka głowy i szyi albo raka pęcherza moczowego?", "askIf": {"all": [{"age": {"min": 50, "max": 54}}, {"factor": "packYears", "gte": 20}]}},
-    {"id": "lungCancerFirstDegree", "type": "boolean", "group": "family", "label": "Czy rodzic, rodzeństwo albo dziecko chorowało na raka płuca?", "askIf": {"all": [{"age": {"min": 50, "max": 54}}, {"factor": "packYears", "gte": 20}]}},
-    {"id": "lungCancerRecent", "type": "boolean", "group": "own", "label": "Czy chorujesz na raka płuca lub inny nowotwór układu oddechowego albo od zakończenia jego leczenia minęło mniej niż 5 lat?", "askIf": {"all": [{"age": {"min": 50, "max": 74}}, {"factor": "packYears", "gte": 20}]}},
+    {"id": "lungCancerFirstDegree", "type": "boolean", "group": "family", "label": "Czy rodzic, rodzeństwo albo dziecko chorowało na raka płuc?", "askIf": {"all": [{"age": {"min": 50, "max": 54}}, {"factor": "packYears", "gte": 20}]}},
+    {"id": "lungCancerRecent", "type": "boolean", "group": "own", "label": "Czy chorujesz na raka płuc lub inny nowotwór układu oddechowego albo od zakończenia jego leczenia minęło mniej niż 5 lat?", "askIf": {"all": [{"age": {"min": 50, "max": 74}}, {"factor": "packYears", "gte": 20}]}},
     {"id": "crcFirstDegree", "type": "boolean", "group": "family", "label": "Czy rodzic, rodzeństwo albo dziecko chorowało na raka jelita grubego?", "askIf": {"age": {"min": 40, "max": 49}}},
     {"id": "hereditaryBreastOvarianCare", "type": "boolean", "group": "own", "label": "Czy jesteś pod opieką poradni z powodu dziedzicznie wysokiego ryzyka raka piersi lub jajnika?", "askIf": {"all": [{"sex": "F"}, {"age": {"min": 45, "max": 74}}]}},
     {"id": "breastCancerTreated5y", "type": "boolean", "group": "own", "label": "Czy od operacji raka piersi minęło co najmniej 5 lat i nadal przyjmujesz leczenie hormonalne albo zakończyłaś leczenie i 5-letnią kontrolę po nim?", "askIf": {"all": [{"sex": "F"}, {"age": {"min": 45, "max": 74}}]}},
@@ -206,7 +206,7 @@
     },
     {
       "id": "nfz_rak_pluca_ndtk",
-      "title": "Niskodawkowa tomografia płuc (program badań przesiewowych raka płuca)",
+      "title": "Niskodawkowa tomografia płuc (program badań przesiewowych raka płuc)",
       "description": "Bezpłatne badanie bez skierowania co 12 miesięcy dla osób z długą historią palenia.",
       "details": "Paczkolata to liczba papierosów dziennie podzielona przez 20 i pomnożona przez liczbę lat palenia; ostatecznie ocenia je lekarz na wizycie kwalifikacyjnej. Program nie obejmuje też osób, które miały tomografię klatki piersiowej w ciągu ostatnich 12 miesięcy.",
       "category": "Program NFZ",
@@ -214,10 +214,10 @@
       "age": {"min": 50, "max": 74, "basis": "birthYear"},
       "interval": {"type": "months", "months": 12},
       "requiresAny": [
-        {"cond": {"all": [{"factor": "packYears", "gte": 20}, {"factor": "yearsSinceQuit", "lte": 15}, {"any": [{"age": {"min": 55}}, {"factor": "occupationalExposure", "is": true}, {"factor": "radon", "is": true}, {"factor": "priorCancerLymphomaHNBladder", "is": true}, {"factor": "lungCancerFirstDegree", "is": true}, {"factor": "copd", "is": true}]}]}, "info": "Program obejmuje osoby w wieku 55-74 lat, które wypaliły co najmniej 20 paczkolat i nadal palą albo rzuciły palenie nie dawniej niż 15 lat temu. W wieku 50-54 lat potrzebny jest też jeden z czynników: praca z czynnikami rakotwórczymi przez co najmniej 2 lata, radon, przebyty chłoniak, rak głowy i szyi lub pęcherza, rak płuca u rodzica, rodzeństwa albo dziecka, POChP."}
+        {"cond": {"all": [{"factor": "packYears", "gte": 20}, {"factor": "yearsSinceQuit", "lte": 15}, {"any": [{"age": {"min": 55}}, {"factor": "occupationalExposure", "is": true}, {"factor": "radon", "is": true}, {"factor": "priorCancerLymphomaHNBladder", "is": true}, {"factor": "lungCancerFirstDegree", "is": true}, {"factor": "copd", "is": true}]}]}, "info": "Program obejmuje osoby w wieku 55-74 lat, które wypaliły co najmniej 20 paczkolat i nadal palą albo rzuciły palenie nie dawniej niż 15 lat temu. W wieku 50-54 lat potrzebny jest też jeden z czynników: praca z czynnikami rakotwórczymi przez co najmniej 2 lata, radon, przebyty chłoniak, rak głowy i szyi lub pęcherza, rak płuc u rodzica, rodzeństwa albo dziecka, POChP."}
       ],
       "excludesAny": [
-        {"cond": {"factor": "lungCancerRecent", "is": true}, "info": "Program nie obejmuje osób z rozpoznanym rakiem płuca lub innym nowotworem układu oddechowego w trakcie leczenia i 5-letniego monitorowania po jego zakończeniu."}
+        {"cond": {"factor": "lungCancerRecent", "is": true}, "info": "Program nie obejmuje osób z rozpoznanym rakiem płuc lub innym nowotworem układu oddechowego w trakcie leczenia i 5-letniego monitorowania po jego zakończeniu."}
       ],
       "funding": [{"value": "free", "label": "Bezpłatne (bez skierowania)"}],
       "remind": true,
